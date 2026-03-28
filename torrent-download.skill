@@ -1,0 +1,21 @@
+---
+name: torrent-download
+description: 从 PT 网站下载 torrent 文件并添加到 Transmission 下载队列。当用户想要下载 PT 资源、添加种子到下载器、或者询问"下载这个"、"添加到下载列表"时使用此 skill。
+---
+
+# Torrent Download
+
+从 BYR（北邮人PT）下载 torrent 并添加到 Transmission。
+
+## 配置
+
+需要配置 BYR 认证信息和 Transmission 连接信息。详细说明见 `SKILL.md`。
+
+## 脚本
+
+- `byr-download.sh`: 下载 torrent 并添加到 Transmission
+- `transmission-rpc.sh`: Transmission RPC 辅助脚本
+
+## 使用
+
+见 `SKILL.md` 和 `README.md`。
