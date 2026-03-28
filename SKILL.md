@@ -60,7 +60,7 @@ export TRANSMISSION_PASSWORD=""           # 如果需要认证
 
 **执行步骤**：
 ```bash
-./scripts/byr-download.sh config.json 123456
+./scripts/byr-download.sh 123456
 ```
 
 **输出格式**：
@@ -190,11 +190,10 @@ curl -s -X POST \
 
 **用法**：
 ```bash
-./byr-download.sh <config_path> <torrent_id> [keyword] [name]
+./byr-download.sh <torrent_id> [keyword] [name]
 ```
 
 **参数**：
-- `config_path`: 配置文件路径
 - `torrent_id`: BYR torrent ID（必填）
 - `keyword`: 搜索关键词（可选，用于记录）
 - `name`: 资源名称（可选，用于记录）
@@ -205,7 +204,7 @@ curl -s -X POST \
 
 **用法**：
 ```bash
-./transmission-rpc.sh <config_path> <action> [args]
+./transmission-rpc.sh <action> [args]
 ```
 
 **支持的 action**：
@@ -217,16 +216,16 @@ curl -s -X POST \
 **示例**：
 ```bash
 # 添加 torrent
-./transmission-rpc.sh config.json add "base64_metainfo" "/path/to/download/dir"
+./transmission-rpc.sh add "base64_metainfo" "/path/to/download/dir"
 
 # 列出所有 torrent
-./transmission-rpc.sh config.json list
+./transmission-rpc.sh list
 
 # 删除 torrent
-./transmission-rpc.sh config.json remove "hash-string" true
+./transmission-rpc.sh remove "hash-string" true
 
 # 获取 session ID
-./transmission-rpc.sh config.json session-id
+./transmission-rpc.sh session-id
 ```
 
 ## Transmission RPC API 基础

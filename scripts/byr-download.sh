@@ -32,6 +32,9 @@ curl -s -k \
 # 检查文件是否下载成功
 if [ ! -s "$TEMP_DOWNLOAD" ]; then
   echo "❌ 下载失败：无法获取 torrent 文件"
+  echo "提示：可能是 Cookie 过期或 torrent ID 不存在"
+  # 输出 JSON 格式错误（方便程序解析）
+  echo "{\"success\": false, \"error\": \"cookie_expired\", \"message\": \"Cookie 已过期或无效\"}"
   rm -f "$TEMP_DOWNLOAD"
   exit 1
 fi
@@ -41,10 +44,22 @@ if ! file "$TEMP_DOWNLOAD" | grep -q "BitTorrent"; then
   # file 命令可能不准确，检查内容特征
   if ! grep -q "^d[0-9]:" "$TEMP_DOWNLOAD"; then
     echo "❌ 下载失败：返回的不是有效的 torrent 文件"
-    echo "提示：可能是 cookie 过期或 torrent ID 不存在"
+    echo "提示：可能是 Cookie 过期或 torrent ID 不存在"
+    # 输出 JSON 格式错误（方便程序解析）
+    echo "{\"success\": false, \"error\": \"cookie_expired\", \"message\": \"Cookie 已过期或无效\"}"
     rm -f "$TEMP_DOWNLOAD"
     exit 1
   fi
+fi
+
+# 额外检查：如果返回的是 HTML 页面，说明可能被重定向到登录页
+if grep -q "<html" "$TEMP_DOWNLOAD" || grep -q "<!DOCTYPE" "$TEMP_DOWNLOAD"; then
+  echo "❌ 下载失败：返回的是 HTML 页面，不是 torrent 文件"
+  echo "提示：Cookie 可能已过期，请重新登录 BYR PT 并更新 Cookie"
+  # 输出 JSON 格式错误（方便程序解析）
+  echo "{\"success\": false, \"error\": \"cookie_expired\", \"message\": \"Cookie 已过期或无效\"}"
+  rm -f "$TEMP_DOWNLOAD"
+  exit 1
 fi
 
 echo "✅ Torrent 文件下载成功"

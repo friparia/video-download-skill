@@ -1,21 +1,15 @@
 #!/bin/bash
 # Transmission RPC 辅助脚本
-# 用法: ./transmission-rpc.sh <config_path> <action> [args]
+# 用法: ./transmission-rpc.sh <action> [args]
 
-CONFIG_PATH="$1"
-ACTION="$2"
-shift 2
+ACTION="$1"
+shift 1
 
-# 读取配置
-if [ ! -f "$CONFIG_PATH" ]; then
-  echo "错误: 配置文件不存在: $CONFIG_PATH"
-  exit 1
-fi
-
-TRANS_HOST=$(jq -r '.transmission.host // "localhost"' "$CONFIG_PATH")
-TRANS_PORT=$(jq -r '.transmission.port // "9091"' "$CONFIG_PATH")
-TRANS_USER=$(jq -r '.transmission.user // empty' "$CONFIG_PATH")
-TRANS_PASS=$(jq -r '.transmission.password // empty' "$CONFIG_PATH")
+# 从环境变量读取配置
+TRANS_HOST="${TRANSMISSION_HOST:-localhost}"
+TRANS_PORT="${TRANSMISSION_PORT:-9091}"
+TRANS_USER="${TRANSMISSION_USER:-}"
+TRANS_PASS="${TRANSMISSION_PASSWORD:-}"
 
 # 构建 Transmission URL
 TRANS_URL="http://${TRANS_HOST}:${TRANS_PORT}/transmission/rpc"
